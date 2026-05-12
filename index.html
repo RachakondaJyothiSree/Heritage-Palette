@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Heritage Palette</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script src="https://unpkg.com/scrollreveal"></script>
+</head>
+    <body>
+        <header>
+            <a href="#" class="logo">
+                <img src="logo.jpg" alt="Business logo">
+            </a>
+            <ul class="navbar">
+                <li><a href=#Home>Home</a></li>
+                <li><a href=#Products>Products</a></li>
+                <li><a href=#About>About</a></li>
+                <li><a href=#reviews>Reviews</a></li>
+                <!-- Inside your <nav> tag -->
+                    <body>
+                        <!-- Your page content -->
+                      
+                        <a href="cart.html" class="cart-icon">
+                          🛒 <span id="cart-count"></span>
+                        </a>
+                      
+                        <!-- Add this script before the closing body tag -->
+                        <script>
+                          function updateCartCount() {
+                            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                            const count = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+                            document.getElementById('cart-count').textContent = count;
+                          }
+                      
+                          updateCartCount();
+                        </script>
+                      </body>
+                      </html>
+                      
+            </ul>
+            <div class="header-btns">
+                <a href ="buynow.html" >Buy Now</a>
+                <a href="login.html" class="Log-In">Log-In</a>
+                <a href="signup.html" class="Sign-Up">Sign-Up</a>
+            </div>
+        </header>
+        <section class="Home" id="Home">
+            <div class="text">
+                <h1><span>Art</span> is <br>making something out of nothing and selling it.</h1>
+                <p>We are here to help you explore the best of Art Gallery.</p>
+               </div>
+        </section>
+
+     <!--product section-->
+     <section class="Products" id="Products">
+        <div class="heading">
+            <span>OUR COLLECTION </span>
+            <h1>EXPERIENCE THE INDIAN ART WORK </h1>
+        </div>
+        <div class="products-container">
+            <div class="box">
+                <img src="img/img1.jpg" alt="Madhubani painting">
+                <h2>Madhubani painting</h2>
+                <a href="madubani.html" class="btn">EXPLORE NOW</a>
+            </div>
+            <div class="box">
+                <img src="img/img2.jpg" alt="Kalighat Paintings">
+                <h2>Kalighat Paintings</h2>
+                <a href="kalighat.html" class="btn">EXPLORE NOW</a>
+            </div>
+            <div class="box">
+                <img src="img/img3.jpg" alt="Thanjavur paintings">
+                <h2>Thanjavur paintings</h2>
+                <a href="addnow.html" class="btn">EXPLORE NOW</a>
+            </div>
+            <div class="box">
+                <img src="img/img4.jpg" alt="Pichwai Paintings">
+                <h2>Pichwai Paintings</h2>
+                <a href="pichwai.html" class="btn">EXPLORE NOW</a>
+            </div>
+            <div class="box">
+                <img src="img/img5.jpg" alt="Mandala Paintings">
+                <h2>Mandala Paintings</h2>
+                <a href="mandala.html" class="btn">EXPLORE NOW</a>
+            </div>
+            <div class="box">
+                <img src="img/img6.jpg" alt="Warli Paintings">
+                <h2>Warli Paintings</h2>
+                <a href="warli.html" class="btn">EXPLORE NOW</a>
+            </div>
+            <div class="box">
+                <img src="img/img7.jpg" alt="Kalamkari painting">
+                <h2>Kalamkari Paintings</h2>
+                <a href="kalamkari.html" class="btn">EXPLORE NOW</a>
+            </div>
+            <div class="box">
+                <img src="img/img8.jpg" alt="Buddha Painting">
+                <h2>Buddha Painting</h2>
+                <a href="buddha.html" class="btn">EXPLORE NOW</a>
+            </div>
+            <div class="box">
+                <img src="img/img9.jpg" alt="Gond Painting">
+                <h2>Gond Painting</h2>
+                <a href="gond.html" class="btn">EXPLORE NOW</a>
+            </div>
+
+
+        </div>
+    </section>
+    <!--About Section-->
+<section class="About" id="About">
+    <div class="heading">
+            <span>About Us</span>
+            <h1>The Heritage Palette</h1>
+    </div>
+    <div class="about-container">
+        <div class="about-img">
+            <img src="logo.jpg" alt="Image">
+        </div>
+        
+        <div class="about-text">
+            <p> At The Heritage Palette, we are dedicated to preserving and celebrating India’s
+                 artistic heritage through a carefully curated collection of traditional and contemporary paintings.
+                  Our collection showcases the intricate storytelling of Gond and Warli art,
+                   the vibrant folk expressions of Madhubani and Kalighat, and the exquisite craftsmanship of Kalamkari.
+                    Each piece reflects the cultural depth and artistic brilliance passed down through generations.
+    
+                <br><br>We also bring you the gold-embellished grandeur of Thanjavur paintings, 
+                the devotional beauty of Pichwai, the serene elegance of Buddha paintings, 
+                and the spiritual symmetry of Mandala art. Every brushstroke captures the essence of India’s rich traditions, 
+                allowing art lovers to experience and own a piece of this timeless legacy.</p>
+            <a href="About" class="btn">Whatsapp at 9876543210</a>
+        </div>
+    </div>
+</section>
+    
+    <!-- Reviews -->
+    <section class="reviews" id="reviews">
+        <div class="heading">
+            
+            <!-- New Review 1 -->
+            <div class="box">
+                <div class="rev-img">
+                    <img src="mandala1.jpg" alt="Customer 1">
+                </div>
+                <h2>Mandala Art</h2>
+                <div class="stars">
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                </div>
+                <p>Absolutely in love with the artwork! The delivery was quick, and the paintings exceeded my expectations.</p>
+            </div><br>
+    
+            <!-- New Review 2 -->
+            <div class="box">
+                <div class="rev-img">
+                    <img src="warli.jpg" alt="Customer 2">
+                </div>
+                <h2>Warli Art</h2>
+                <div class="stars">
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                </div>
+                <p>The attention to detail in these paintings is amazing! A perfect blend of tradition and elegance.</p>
+            </div>
+    
+            <!-- New Review 3 -->
+            <div class="box">
+                <div class="rev-img">
+                    <img src="Pichwai art.jpg" alt="Customer 3">
+                </div>
+                <h2>Pichwai Art</h2>
+                <div class="stars">
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                </div>
+                <p>Wonderful service and authentic paintings! The quality and craftsmanship are top-notch.</p>
+            </div>
+    
+            <!-- New Review 4 -->
+            <div class="box">
+                <div class="rev-img">
+                    <img src="kalamkari 2.jpg" alt="Customer 4">
+                </div>
+                <h2>kalamkari Art</h2>
+                <div class="stars">
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                </div>
+                <p>The Heritage Palette brings India’s culture to life. Beautiful artwork and a smooth buying experience!</p>
+            </div>
+    
+            <!-- New Review 5 -->
+            <div class="box">
+                <div class="rev-img">
+                    <img src="gond art 1.webp" alt="Customer 5">
+                </div>
+                <h2>Gond Art</h2>
+                <div class="stars">
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                </div>
+                <p>The Heritage Palette brings India’s culture to life. Beautiful artwork and a smooth buying experience!</p>
+            </div>
+    
+            <!-- New Review 6 -->
+            <div class="box">
+                <div class="rev-img">
+                    <img src="buddha.jpg" alt="Customer 6 ">
+                </div>
+                <h2>Buddha Art</h2>
+                <div class="stars">
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                    <i class="bx bxs-star"></i>
+                </div>
+                <p>The Heritage Palette brings India’s culture to life. Beautiful artwork and a smooth buying experience!</p>
+            </div>
+            
+    
+        </div>
+    </section>
+    <section class="newsletter">
+        <h2>Subscribe to Newsletter</h2>
+        <div class="box">
+        <input type="text"
+         placeholder="Enter your Email.."></placeholder>
+            <a href="#" class="btn">Subscribe</a>
+        </div>
+        </section>
+        <div class="copyright">
+        <p>&#169;
+            The Heritage Palette Store||All Rights Reserved
+        </p>
+        </div>
+        <div class="social">
+        <a href="#">
+            <i class="bx bxl-facebook"></i>
+        </a>
+        <a href="#">
+            <i class="bx bxl-twitter"></i>
+        </a>
+        <a href="#">
+            <i class="bx bxl-instagram"></i>
+        </a>
+        </div>
+        </div>
+        <script src="main.js"></script>
+    </body>
+</html>

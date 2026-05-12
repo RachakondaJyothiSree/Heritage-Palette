@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Heritage Palette - Pichwai Paintings</title>
+    <link rel="stylesheet" href="than.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+<section class="products" id="products">
+    <div class="heading">
+        <h1>OUR COLLECTION</h1>
+        <h1>EXPERIENCE THE INDIAN ART WORK</h1>
+    </div>
+    <div class="product" id="product-list">
+        <!-- Products will be dynamically added here -->
+    </div>
+</section>
+
+<script>
+    const products = [
+        { id: 101, name: "Pichwai painting_1", price: 2400, img: "Pichwai/1.jpg" },
+        { id: 102, name: "Pichwai painting_2", price: 1200, img: "Pichwai/2.jpg" },
+        { id: 103, name: "Pichwai painting_3", price: 1800, img: "Pichwai/3.jpg" },
+        { id: 104, name: "Pichwai painting_4", price: 2600, img: "Pichwai/4.jpg" },
+        { id: 105, name: "Pichwai painting_5", price: 1500, img: "Pichwai/5.jpg" },
+        { id: 106, name: "Pichwai painting_6", price: 2500, img: "Pichwai/6.jpg" },
+        { id: 107, name: "Pichwai painting_7", price: 2500, img: "Pichwai/7.jpg" },
+        { id: 108, name: "Pichwai painting_8", price: 2500, img: "Pichwai/8.jpg" },
+        { id: 109, name: "Pichwai painting_9", price: 2500, img: "Pichwai/9.jpg" },
+        { id: 110, name: "Pichwai painting_10", price: 2500, img: "Pichwai/10.jpg" },
+        { id: 111, name: "Pichwai painting_11", price: 2500, img: "Pichwai/11.jpg" },
+        { id: 112, name: "Pichwai painting_12", price: 2500, img: "Pichwai/12.jpg" },
+        { id: 113, name: "Pichwai painting_13", price: 2500, img: "Pichwai/13.jpg" },
+        { id: 114, name: "Pichwai painting_14", price: 2500, img: "Pichwai/14.jpg" },
+        { id: 115, name: "Pichwai painting_15", price: 2500, img: "Pichwai/15.jpg" },
+        { id: 116, name: "Pichwai painting_16", price: 2500, img: "Pichwai/16.jpg" },
+        { id: 117, name: "Pichwai painting_17", price: 2500, img: "Pichwai/17.jpg" },
+        { id: 118, name: "Pichwai painting_18", price: 2500, img: "Pichwai/18.jpg" },
+        { id: 119, name: "Pichwai painting_19", price: 2500, img: "Pichwai/19.jpg" },
+        { id: 120, name: "Pichwai painting_20", price: 2500, img: "Pichwai/20.jpg" }
+    ];
+
+    const productList = document.getElementById('product-list');
+
+    products.forEach(product => {
+        const box = document.createElement('div');
+        box.classList.add('box');
+        box.innerHTML = `
+            <img src="${product.img}" alt="${product.name}">
+            <h2>${product.name}</h2>
+            <h3>Rs.${product.price}</h3>
+            <button class="btn" onclick='addToCart(${JSON.stringify(product)})'>ADD TO CART</button>
+        `;
+        productList.appendChild(box);
+    });
+
+    function addToCart(product) {
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const index = cart.findIndex(item => item.id === product.id);
+        if (index !== -1) {
+            cart[index].quantity += 1;
+        } else {
+            cart.push({ ...product, quantity: 1 });
+        }
+        localStorage.setItem('cart', JSON.stringify(cart));
+        alert(`${product.name} added to cart!`);
+    }
+</script>
+
+</body>
+</html>

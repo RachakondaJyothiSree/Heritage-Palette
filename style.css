@@ -1,0 +1,525 @@
+* {
+text-decoration: none;
+list-style: none;
+margin: 0;
+padding: 0;
+font-family: "Poppins",sans-serif;
+box-sizing: border-box;
+scroll-behavior: smooth;
+scroll-padding-top: 2rem;
+
+}
+ header {
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color:rgb(219, 179, 189);
+    color: rgb(243, 236, 228);
+    padding: 10px 60px;
+    box-shadow: 0 5px 10px rgb(103, 102, 102);
+
+ }
+ .logo img{
+    width: 90px;
+    border-radius: 80px;
+ }
+.navbar {
+    display: flex;
+    gap: 20px;
+}
+.navbar a{
+font-weight: 500;
+padding: 10px 20px;
+font-size: 1rem;
+color: #fff;
+transition: 0.3s;
+position: relative;
+}
+.navbar li{
+    position: relative;
+
+}
+.navbar a::after
+{
+    content: "";
+    width: 0;
+    height: 3px;
+    background: #eed2b7;
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    transition: 0.5s;
+}
+.navbar a:hover::after
+{
+    width: 100%;
+}
+.header-btns a
+{
+    padding: 10px 20px;
+    font-weight: 500;
+    margin-left: 10px;
+    transition: all 0.3s;
+}
+.header-btns .Sign-Up
+{
+    background-color:#d6949f;
+    color: whitesmoke;
+    border-radius: 0.5rem;
+    border: 2px solid #d6949f;
+    text-wrap: nowrap;
+}
+.header-btns .Sign-Up:hover
+{
+    background-color: #e06277;
+    color:#fff;
+}
+.header-btns .Log-In
+{
+    color: #fff;
+    text-decoration: none;
+}
+.Home
+{
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    background:url(background.jpg);
+    background-repeat: no-repeat;
+    background-position: center right;
+    background-size: cover;
+    display: grid;
+    align-items: center;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 100px;
+    color: #fff;
+    text-shadow: 2px 2px 8px rgba(0, 0,0, 0.7);
+}
+.Home::before
+{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0,0, 0.6);
+    z-index: 1;
+}
+.text {
+    position: relative;
+    z-index: 2;
+}
+.text h1
+{
+    font-size: 3.5rem;
+    letter-spacing: .5px;
+    line-height: 1.2;
+    color:white;
+}
+.text span
+{
+    color: white;
+}
+.text p
+{
+    margin: 0.5rem 0 1.5rem;
+    font-size: 1.5rem;
+    max-width: 500px;
+}
+.products{
+    padding: 0 100px;
+ }
+ .products-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(300px,auto));
+    gap:1rem;
+    margin-top: 2rem;
+ }
+ .products-container .box{
+    padding: 10px;
+    height: 400px;
+    width: 100%;
+    border-radius: 1rem;
+    box-shadow: 1px 4px 41px rgba(0,0,0,0.2);
+ }
+ .products-container .box img{
+    width:50%;
+    height: 300px;
+    border-radius: 1rem;
+    object-fit: cover;
+    object-position: center;
+ }
+ .products-container .box h2{
+    font-weight: 500;
+    font-size: 1rem;
+
+ }
+ .products-container .box h3{
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin: 0.2rem 0 0.5rem;
+    color: #f0803c;
+
+ }
+ .products-container .box .btn{
+    display: flex;
+    justify-content: center;
+    background: rgb(189, 149, 159);
+    color:#fff;
+    padding: 18px;
+    border-radius: 0.5rem;
+    margin: 3px;
+ }
+ .products-container .box .btn:hover{
+        background: #cb4c94;
+ }
+ .about-container{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 3rem;
+    padding: 0 50px;
+    margin-top: 3rem;
+    align-items: center;
+ }
+ .about .heading {
+     text-align: center;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
+ }
+ 
+ .about-img img{
+    width: 100%;
+    height: 400px;
+    object-position: centre;
+    object-fit: cover;
+    box-shadow:4px 8px 15px rgba(0,0,0,0.2);
+    border-radius: 10px;
+ }
+ .about-text p{
+    margin-bottom: 20px;
+ }
+ .about-text .btn{
+    background: #15e364;
+    color: #fefefe;
+    border-radius: 0.5rem;
+    padding: 10px 20px; 
+ }
+ .about-container .about-img1{
+     display: flex;
+     justify-content: center;
+     background: #474fa0;
+     color: #fff;
+     padding: 10px;
+     border-radius: 0.5rem;
+     margin: 3px;
+
+
+ }
+ .reviews-container
+{
+  padding: 0 50px;
+  display: flex;
+  grid-template-columns: repeat(auto-fit,minmax(250px,auto));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.rev-img
+{
+  width: 70px;
+  height: 70px;
+}
+.rev-img img
+{
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #1f2684;
+}
+.reviews-container .box
+{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 1px 4px 41px rgba(0,0,0,0.2);
+  border-radius: 0.5rem;
+  padding: 20px;
+}
+.reviews-container .box h2
+{
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0.5rem 0 0.5rem;
+}
+.reviews-container .box p
+{
+  font-style: italic;
+}
+.reviews-container .box .stars .bx
+{
+  color: #1f2684;
+}
+.newsletter
+{
+ /*background: linear-gradient(to top right,#bc3434,#b33131);*/
+ background:rgb(216,167, 169);
+  display: flex;
+  align-items: center;
+  height: 200px;
+  margin-top: 50px;
+  justify-content: center;
+  flex-direction: column;
+}
+.newsletter h2
+{
+  font-size: 1.8rem;
+  color: #fff;
+}
+.newsletter .box
+{
+  margin-top: 1rem;
+  background: #fff;
+  border-radius: 0.5rem;
+  padding: 4px 8px;
+  width: 350px;
+  display: flex;
+  justify-content: space-between;
+}
+.newsletter .box input{
+  border-radius: none;
+  outline: none;
+}
+.newsletter .box .btn{
+  background: #db1028;
+  color: #fff;
+  padding: 4px 20px;
+  border-radius: 0.5rem;
+}
+.copyright{
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.social a{
+  color: black;
+  padding: 10px;
+  font-size: 21px;
+}
+@media(max-width:991px){
+  header{
+      padding: 18px 40px;
+  }
+  section{
+      padding: 50px 40px;
+  }
+}
+@media(max-width:768px){
+  header{
+      padding: 11px 40px;
+  }
+  .Sign-Up{
+      display: none;
+  }
+  .text h1{
+      font-size: 2.5rem;
+  }
+  .heading span{
+      font-size: 0.9rem;
+      font-weight: 600;
+  }
+  .heading h1{
+      font-size: 1.3rem;
+  }
+  .Home{
+      grid-template-columns: 1fr;
+  }
+  .Home .form-container{
+      padding: 1rem;
+      margin: 1rem;
+      min-width: 254px;
+      order: 2;
+  }
+  .about-container{
+      grid-template-columns: 1fr;
+      text-align: center;
+  }
+  .about-img{
+      padding: 1rem;
+      order: 2;
+  }
+}
+
+.reviews {
+ padding: 40px 0;
+ background-color: #f5f5f5;
+ text-align: center;
+}
+
+.reviews .heading {
+ text-align: center;
+ margin-bottom: 20px;
+ justify-content: center;
+}
+
+/* Grid layout for reviews */
+.reviews .heading {
+ display:flex;
+ grid-template-columns: repeat(auto-fit, minmax(230px, auto));
+ gap: 1.5rem;
+ justify-content: center;
+ padding: 20px;
+}
+
+/* Individual Review Box Styling */
+.box {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ width: 240px; /* Square shape */
+ height: 240px;
+ background:rgb(238, 181, 181); /* Light blue background */
+ border-radius: 10px;
+ box-shadow: 2px 5px 20px rgba(0, 0, 0, 0.2);
+ padding: 20px;
+ transition: transform 0.3s ease-in-out;
+ text-align: center;
+}
+
+/* Hover effect */
+.box:hover {
+ transform: translateY(-5px);
+}
+
+/* Image container - Centering the image */
+.rev-img {
+ width: 80px;
+ height: 80px;
+ display: flex;
+ justify-content: center; /* Center horizontally */
+ align-items: center; /* Center vertically */
+ margin-bottom: 10px;
+}
+
+.rev-img img {
+ width: 100%;
+ height: 100%;
+ border-radius: 50%;
+ object-fit: cover;
+ border: 3px solid #fff;
+}
+
+/* Review title */
+.box h2 {
+ font-size: 1rem;
+ font-weight: bold;
+ margin-bottom: 5px;
+ color: #333;
+}
+
+/* Star rating */
+.stars {
+ margin-bottom: 5px;
+}
+
+.stars .bx {
+ color: #c0a615; /* Gold Stars */
+}
+
+/* Review text */
+.box p {
+ font-style: italic;
+ color: #000000;
+ font-size: 0.85rem;
+ max-width: 90%;
+}
+/* ====== Login & Signup Form Styling ====== */
+.login-form, .signup-form {
+  max-width: 400px;
+  margin: 80px auto;
+  background: #fff;
+  padding: 40px 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.login-form h2, .signup-form h2 {
+  margin-bottom: 20px;
+  color: #333;
+  font-size: 28px;
+}
+
+.login-form input,
+.signup-form input {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  transition: 0.3s ease;
+  font-size: 16px;
+}
+
+.login-form input:focus,
+.signup-form input:focus {
+  border-color: #fc0254;
+  box-shadow: 0 0 5px rgba(252, 2, 84, 0.4);
+}
+
+.login-form button,
+.signup-form button {
+  width: 100%;
+  padding: 12px;
+  background: #fc0254;
+  color: #fff;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.login-form button:hover,
+.signup-form button:hover {
+  background: #e0024b;
+}
+
+.login-form p, .signup-form p {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.login-form a, .signup-form a {
+  color: #fc0254;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.login-form a:hover, .signup-form a:hover {
+  text-decoration: underline;
+}
+.cart-icon {
+  position: relative;
+  font-size: 1.5rem;
+  text-decoration: none;
+  color: #333;
+  margin-left: auto;
+}
+
+#cart-count {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  background: red;
+  color: white;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 50%;
+}

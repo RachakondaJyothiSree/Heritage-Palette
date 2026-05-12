@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart Page</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cart-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background-color: #f9f9f9;
+      border-radius: 10px;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      border-bottom: 1px solid #ccc;
+    }
+    .cart-item h3 {
+      margin: 0;
+    }
+    .total {
+      text-align: right;
+      font-size: 1.2rem;
+      margin-top: 1rem;
+    }
+    .buy-btn {
+      display: block;
+      width: 100%;
+      padding: 1rem;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1.2rem;
+      margin-top: 1rem;
+      cursor: pointer;
+    }
+    .buy-now-btn {
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  background-color: #007bff; /* Blue color */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.2rem;
+  margin-top: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.buy-now-btn:hover {
+  background-color: #0056b3; /* Darker blue on hover */
+}
+
+  </style>
+</head>
+<body>
+  <div class="cart-container">
+    <h2>Your Cart</h2>
+    <div id="cart-items"></div>
+    <div class="total" id="total-price">Total: ₹0</div>
+    <!-- At the bottom of cart items list -->
+<button onclick="location.href='buynow.html'" class="buy-now-btn">Buy Now</button>
+    
+  </div>
+
+  <script>
+    const cartItemsContainer = document.getElementById('cart-items');
+    const totalPriceElement = document.getElementById('total-price');
+
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    function renderCart() {
+      cartItemsContainer.innerHTML = '';
+      let total = 0;
+      cart.forEach(item => {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'cart-item';
+        itemDiv.innerHTML = `
+          <div>
+            <h3>${item.name}</h3>
+            <p>₹${item.price} x ${item.quantity}</p>
+          </div>
+          <div>
+            <button onclick="removeFromCart('${item.name}')">Remove</button>
+          </div>
+        `;
+        cartItemsContainer.appendChild(itemDiv);
+        total += item.price * item.quantity;
+      });
+      totalPriceElement.textContent = `Total: ₹${total}`;
+    }
+
+    function removeFromCart(name) {
+      cart = cart.filter(item => item.name !== name);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function buyNow() {
+      alert('Redirecting to address & payment page...');
+      window.location.href = 'checkout.html';
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>

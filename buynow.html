@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout - Buy Now</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f2f2f2;
+    }
+    h2 {
+      color: #333;
+    }
+    .cart-summary {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 5px;
+    }
+    .total {
+      font-weight: bold;
+      font-size: 18px;
+      margin-top: 10px;
+      text-align: right;
+    }
+    form {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 20px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .success-msg {
+      margin-top: 20px;
+      color: green;
+      font-weight: bold;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h2>Order Summary</h2>
+  <div class="cart-summary" id="cart-summary">
+    <!-- JS will populate cart items here -->
+  </div>
+
+  <h2>Shipping Details</h2>
+  <form id="checkout-form">
+    <label for="name">Full Name</label>
+    <input type="text" id="name" required />
+
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" required />
+
+    <label for="address">Address</label>
+    <textarea id="address" rows="4" required></textarea>
+
+    <button type="submit">Place Order</button>
+    <div class="success-msg" id="success-msg">✅ Order Placed Successfully!</div>
+  </form>
+
+  <script>
+    // Fetch cart from localStorage
+    const cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartContainer = document.getElementById('cart-summary');
+  
+    let totalPrice = 0;
+  
+    // Render each cart item with quantity
+    cartItems.forEach(item => {
+      const quantity = item.quantity || 1;
+      const itemTotal = item.price * quantity;
+  
+      const itemDiv = document.createElement('div');
+      itemDiv.className = 'cart-item';
+      itemDiv.innerHTML = `
+        <span>${item.name} (x${quantity})</span>
+        <span>₹${itemTotal.toFixed(2)}</span>
+      `;
+  
+      cartContainer.appendChild(itemDiv);
+      totalPrice += itemTotal;
+    });
+  
+    // Render total price at bottom
+    const totalDiv = document.createElement('div');
+    totalDiv.className = 'total';
+    totalDiv.innerText = `Total Price: ₹${totalPrice.toFixed(2)}`;
+    cartContainer.appendChild(totalDiv);
+  
+    // Place Order: Show message & clear cart
+    document.getElementById('checkout-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Optionally: Clear cart
+      localStorage.removeItem('cart');
+  
+      // Show success message
+      const successMsg = document.getElementById('success-msg');
+      successMsg.innerHTML = `✅ Order Placed Successfully!<br>Total Paid: ₹${totalPrice.toFixed(2)}`;
+      successMsg.style.display = 'block';
+    });
+  </script>
+  
+
+   
+</body>
+</html>

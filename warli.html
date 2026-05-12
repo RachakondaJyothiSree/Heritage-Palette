@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Heritage Palette - Warli Paintings</title>
+    <link rel="stylesheet" href="than.css" />
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <section class="products" id="products">
+        <div class="heading">
+            <h1>OUR COLLECTION</h1>
+            <h1>EXPERIENCE THE INDIAN ART WORK</h1>
+        </div>
+        <div class="product" id="product-list">
+            <!-- Dynamic Warli product cards go here -->
+        </div>
+    </section>
+
+    <script>
+        const products = [
+            { id: 101, name: "Warli painting_1", price: 2400, img: "war/1.jpg" },
+            { id: 102, name: "Warli painting_2", price: 1200, img: "war/2.jpg" },
+            { id: 103, name: "Warli painting_3", price: 1800, img: "war/3.jpg" },
+            { id: 104, name: "Warli painting_4", price: 2600, img: "war/4.jpg" },
+            { id: 105, name: "Warli painting_5", price: 1500, img: "war/5.jpg" },
+            { id: 106, name: "Warli painting_6", price: 2500, img: "war/6.jpg" },
+            { id: 107, name: "Warli painting_7", price: 2500, img: "war/7.jpg" },
+            { id: 108, name: "Warli painting_8", price: 2500, img: "war/8.jpg" },
+            { id: 109, name: "Warli painting_9", price: 2500, img: "war/9.jpg" },
+            { id: 110, name: "Warli painting_10", price: 2500, img: "war/10.jpg" },
+            { id: 111, name: "Warli painting_11", price: 2500, img: "war/11.jpg" },
+            { id: 112, name: "Warli painting_12", price: 2500, img: "war/12.jpg" },
+            { id: 113, name: "Warli painting_13", price: 2500, img: "war/13.jpg" },
+        ];
+
+        const productList = document.getElementById('product-list');
+
+        products.forEach(product => {
+            const box = document.createElement('div');
+            box.classList.add('box');
+            box.innerHTML = `
+                <img src="${product.img}" alt="${product.name}">
+                <h2>${product.name}</h2>
+                <h3>Rs.${product.price}</h3>
+                <button class="btn" onclick='addToCart(${JSON.stringify(product)})'>ADD TO CART</button>
+            `;
+            productList.appendChild(box);
+        });
+
+        function addToCart(product) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const index = cart.findIndex(item => item.id === product.id);
+            if (index !== -1) {
+                cart[index].quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert(`${product.name} added to cart!`);
+        }
+    </script>
+</body>
+</html>
